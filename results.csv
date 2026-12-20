@@ -1,0 +1,6 @@
+jeu,methode,capacite,defaut,n_clients,camions,distance_km,temps_s,taux_remplissage,distances
+petit,Exacte (DP),37,True,11,3,3279.6,0.1672,82.9,routières (OSRM)
+petit,Plus proche voisin,37,True,11,3,3911.4,0.0001,82.9,routières (OSRM)
+petit,PPV + 2-opt,37,True,11,3,3906.3,0.0002,82.9,routières (OSRM)
+grand,Plus proche voisin,56,True,99,9,11756.1,0.0038,91.3,routières (OSRM)
+grand,PPV + 2-opt,56,True,99,9,11329.5,0.0218,91.3,routières (OSRM)

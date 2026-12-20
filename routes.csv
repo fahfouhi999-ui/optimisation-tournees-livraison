@@ -1,0 +1,286 @@
+jeu,methode,capacite,camion,ordre,code,ville,lat,lon,demande,charge_camion
+petit,Exacte (DP),37,1,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,27
+petit,Exacte (DP),37,1,1,V004,Marrakesh,31.63416,-7.99994,9,27
+petit,Exacte (DP),37,1,2,V006,Agadir,30.42018,-9.59815,8,27
+petit,Exacte (DP),37,1,3,V001,Rabat,34.01325,-6.83255,10,27
+petit,Exacte (DP),37,1,4,DEP,Casablanca (dépôt),33.58831,-7.61138,0,27
+petit,Exacte (DP),37,2,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,34
+petit,Exacte (DP),37,2,1,V007,Meknes,33.89352,-5.54727,8,34
+petit,Exacte (DP),37,2,2,V002,Fes,34.03313,-5.00028,9,34
+petit,Exacte (DP),37,2,3,V009,Kenitra,34.26101,-6.5802,8,34
+petit,Exacte (DP),37,2,4,V005,Salé,34.0531,-6.79846,9,34
+petit,Exacte (DP),37,2,5,DEP,Casablanca (dépôt),33.58831,-7.61138,0,34
+petit,Exacte (DP),37,3,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,31
+petit,Exacte (DP),37,3,1,V008,Oujda,34.68139,-1.90858,8,31
+petit,Exacte (DP),37,3,2,V011,Al Hoceïma,35.25165,-3.93723,7,31
+petit,Exacte (DP),37,3,3,V010,Tétouan,35.57845,-5.36837,7,31
+petit,Exacte (DP),37,3,4,V003,Tangier,35.76727,-5.79975,9,31
+petit,Exacte (DP),37,3,5,DEP,Casablanca (dépôt),33.58831,-7.61138,0,31
+petit,Plus proche voisin,37,1,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,35
+petit,Plus proche voisin,37,1,1,V001,Rabat,34.01325,-6.83255,10,35
+petit,Plus proche voisin,37,1,2,V005,Salé,34.0531,-6.79846,9,35
+petit,Plus proche voisin,37,1,3,V009,Kenitra,34.26101,-6.5802,8,35
+petit,Plus proche voisin,37,1,4,V007,Meknes,33.89352,-5.54727,8,35
+petit,Plus proche voisin,37,1,5,DEP,Casablanca (dépôt),33.58831,-7.61138,0,35
+petit,Plus proche voisin,37,2,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,33
+petit,Plus proche voisin,37,2,1,V004,Marrakesh,31.63416,-7.99994,9,33
+petit,Plus proche voisin,37,2,2,V006,Agadir,30.42018,-9.59815,8,33
+petit,Plus proche voisin,37,2,3,V002,Fes,34.03313,-5.00028,9,33
+petit,Plus proche voisin,37,2,4,V010,Tétouan,35.57845,-5.36837,7,33
+petit,Plus proche voisin,37,2,5,DEP,Casablanca (dépôt),33.58831,-7.61138,0,33
+petit,Plus proche voisin,37,3,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,24
+petit,Plus proche voisin,37,3,1,V003,Tangier,35.76727,-5.79975,9,24
+petit,Plus proche voisin,37,3,2,V011,Al Hoceïma,35.25165,-3.93723,7,24
+petit,Plus proche voisin,37,3,3,V008,Oujda,34.68139,-1.90858,8,24
+petit,Plus proche voisin,37,3,4,DEP,Casablanca (dépôt),33.58831,-7.61138,0,24
+petit,PPV + 2-opt,37,1,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,35
+petit,PPV + 2-opt,37,1,1,V001,Rabat,34.01325,-6.83255,10,35
+petit,PPV + 2-opt,37,1,2,V007,Meknes,33.89352,-5.54727,8,35
+petit,PPV + 2-opt,37,1,3,V009,Kenitra,34.26101,-6.5802,8,35
+petit,PPV + 2-opt,37,1,4,V005,Salé,34.0531,-6.79846,9,35
+petit,PPV + 2-opt,37,1,5,DEP,Casablanca (dépôt),33.58831,-7.61138,0,35
+petit,PPV + 2-opt,37,2,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,33
+petit,PPV + 2-opt,37,2,1,V004,Marrakesh,31.63416,-7.99994,9,33
+petit,PPV + 2-opt,37,2,2,V006,Agadir,30.42018,-9.59815,8,33
+petit,PPV + 2-opt,37,2,3,V002,Fes,34.03313,-5.00028,9,33
+petit,PPV + 2-opt,37,2,4,V010,Tétouan,35.57845,-5.36837,7,33
+petit,PPV + 2-opt,37,2,5,DEP,Casablanca (dépôt),33.58831,-7.61138,0,33
+petit,PPV + 2-opt,37,3,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,24
+petit,PPV + 2-opt,37,3,1,V003,Tangier,35.76727,-5.79975,9,24
+petit,PPV + 2-opt,37,3,2,V011,Al Hoceïma,35.25165,-3.93723,7,24
+petit,PPV + 2-opt,37,3,3,V008,Oujda,34.68139,-1.90858,8,24
+petit,PPV + 2-opt,37,3,4,DEP,Casablanca (dépôt),33.58831,-7.61138,0,24
+grand,Plus proche voisin,56,1,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,56
+grand,Plus proche voisin,56,1,1,V058,Lahraouyine,33.54138,-7.52848,4,56
+grand,Plus proche voisin,56,1,2,V060,Aïn Harrouda,33.63737,-7.44971,4,56
+grand,Plus proche voisin,56,1,3,V014,Mohammedia,33.68607,-7.38298,6,56
+grand,Plus proche voisin,56,1,4,V094,Bouznika,33.78942,-7.15968,3,56
+grand,Plus proche voisin,56,1,5,V062,Skhirate,33.8527,-7.03171,4,56
+grand,Plus proche voisin,56,1,6,V012,Temara,33.92866,-6.90656,7,56
+grand,Plus proche voisin,56,1,7,V001,Rabat,34.01325,-6.83255,10,56
+grand,Plus proche voisin,56,1,8,V005,Salé,34.0531,-6.79846,9,56
+grand,Plus proche voisin,56,1,9,V018,Salé Al Jadida,33.99722,-6.74047,6,56
+grand,Plus proche voisin,56,1,10,V073,Ain El Aouda,33.80333,-6.79461,3,56
+grand,Plus proche voisin,56,1,11,DEP,Casablanca (dépôt),33.58831,-7.61138,0,56
+grand,Plus proche voisin,56,2,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,54
+grand,Plus proche voisin,56,2,1,V034,Bouskoura,33.44976,-7.65239,5,54
+grand,Plus proche voisin,56,2,2,V075,Ad Darwa,33.37487,-7.5356,3,54
+grand,Plus proche voisin,56,2,3,V025,Berrechid,33.26553,-7.58754,5,54
+grand,Plus proche voisin,56,2,4,V024,Settat,33.00103,-7.61662,5,54
+grand,Plus proche voisin,56,2,5,V095,Had Soualem,33.41972,-7.85237,3,54
+grand,Plus proche voisin,56,2,6,V021,Dar Bouazza,33.51535,-7.81677,6,54
+grand,Plus proche voisin,56,2,7,V085,Azemmour,33.28952,-8.3425,3,54
+grand,Plus proche voisin,56,2,8,V016,El Jadida,33.25682,-8.50882,6,54
+grand,Plus proche voisin,56,2,9,V067,Sidi Bennour,32.65236,-8.42769,4,54
+grand,Plus proche voisin,56,2,10,V056,Youssoufia,32.24634,-8.52941,4,54
+grand,Plus proche voisin,56,2,11,V043,Ben Guerir,32.24088,-7.95397,5,54
+grand,Plus proche voisin,56,2,12,V038,El Kelaa des Srarhna,32.05121,-7.41079,5,54
+grand,Plus proche voisin,56,2,13,DEP,Casablanca (dépôt),33.58831,-7.61138,0,54
+grand,Plus proche voisin,56,3,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,54
+grand,Plus proche voisin,56,3,1,V064,Benslimane,33.61601,-7.12153,4,54
+grand,Plus proche voisin,56,3,2,V079,Sidi Taibi,34.18698,-6.68176,3,54
+grand,Plus proche voisin,56,3,3,V009,Kenitra,34.26101,-6.5802,8,54
+grand,Plus proche voisin,56,3,4,V091,Sidi Yahia El Gharb,34.30494,-6.30404,3,54
+grand,Plus proche voisin,56,3,5,V039,Sidi Slimane,34.26479,-5.92598,5,54
+grand,Plus proche voisin,56,3,6,V051,Sidi Kacem,34.22149,-5.70775,4,54
+grand,Plus proche voisin,56,3,7,V007,Meknes,33.89352,-5.54727,8,54
+grand,Plus proche voisin,56,3,8,V044,Ouislane,33.91406,-5.48969,5,54
+grand,Plus proche voisin,56,3,9,V099,El Hajeb,33.68786,-5.371,3,54
+grand,Plus proche voisin,56,3,10,V057,Ifrane,33.52666,-5.11019,4,54
+grand,Plus proche voisin,56,3,11,V069,Azrou,33.43443,-5.22126,4,54
+grand,Plus proche voisin,56,3,12,V082,Mrirt,33.16427,-5.56722,3,54
+grand,Plus proche voisin,56,3,13,DEP,Casablanca (dépôt),33.58831,-7.61138,0,54
+grand,Plus proche voisin,56,4,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,54
+grand,Plus proche voisin,56,4,1,V015,Khouribga,32.88108,-6.9063,6,54
+grand,Plus proche voisin,56,4,2,V037,Oued Zem,32.8627,-6.57359,5,54
+grand,Plus proche voisin,56,4,3,V078,Bejaâd,32.77133,-6.39231,3,54
+grand,Plus proche voisin,56,4,4,V077,Kasba Tadla,32.5977,-6.26844,3,54
+grand,Plus proche voisin,56,4,5,V017,Beni Mellal,32.33725,-6.34983,6,54
+grand,Plus proche voisin,56,4,6,V061,Souq Sebt Oulad Nemma,32.2973,-6.70301,4,54
+grand,Plus proche voisin,56,4,7,V035,Al Fqih Ben Çalah,32.50213,-6.68771,5,54
+grand,Plus proche voisin,56,4,8,V089,Azilal,31.96156,-6.57109,3,54
+grand,Plus proche voisin,56,4,9,V088,Ait Ourir,31.56517,-7.66163,3,54
+grand,Plus proche voisin,56,4,10,V004,Marrakesh,31.63416,-7.99994,9,54
+grand,Plus proche voisin,56,4,11,V013,Safi,32.29939,-9.23718,7,54
+grand,Plus proche voisin,56,4,12,DEP,Casablanca (dépôt),33.58831,-7.61138,0,54
+grand,Plus proche voisin,56,5,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,55
+grand,Plus proche voisin,56,5,1,V045,Tiflet,33.89469,-6.30649,4,55
+grand,Plus proche voisin,56,5,2,V026,Khemisset,33.82404,-6.06627,5,55
+grand,Plus proche voisin,56,5,3,V055,Souk El Arbaa,34.68473,-6.00344,4,55
+grand,Plus proche voisin,56,5,4,V086,Souq Larb’a al Gharb,34.68664,-6.00272,3,55
+grand,Plus proche voisin,56,5,5,V028,Ksar El Kebir,35.00044,-5.90378,5,55
+grand,Plus proche voisin,56,5,6,V029,Larache,35.19321,-6.15572,5,55
+grand,Plus proche voisin,56,5,7,V063,Ouezzane,34.79584,-5.57849,4,55
+grand,Plus proche voisin,56,5,8,V081,Chefchaouen,35.16878,-5.2636,3,55
+grand,Plus proche voisin,56,5,9,V010,Tétouan,35.57845,-5.36837,7,55
+grand,Plus proche voisin,56,5,10,V059,Martil,35.61662,-5.27522,4,55
+grand,Plus proche voisin,56,5,11,V066,Mdiq,35.68313,-5.32871,4,55
+grand,Plus proche voisin,56,5,12,V050,Fnidek,35.84906,-5.35747,4,55
+grand,Plus proche voisin,56,5,13,V093,Taounate,34.53661,-4.64009,3,55
+grand,Plus proche voisin,56,5,14,DEP,Casablanca (dépôt),33.58831,-7.61138,0,55
+grand,Plus proche voisin,56,6,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,55
+grand,Plus proche voisin,56,6,1,V031,Khenifra,32.93492,-5.66167,5,55
+grand,Plus proche voisin,56,6,2,V068,Midelt,32.6852,-4.74512,4,55
+grand,Plus proche voisin,56,6,3,V040,Errachidia,31.9314,-4.42663,5,55
+grand,Plus proche voisin,56,6,4,V083,Tinghir,31.51472,-5.53278,3,55
+grand,Plus proche voisin,56,6,5,V054,Ouarzazate,30.91894,-6.89341,4,55
+grand,Plus proche voisin,56,6,6,V087,Zagora,30.33241,-5.8384,3,55
+grand,Plus proche voisin,56,6,7,V047,Taroudant,30.47028,-8.87695,4,55
+grand,Plus proche voisin,56,6,8,V042,Oulad Teïma,30.39467,-9.20897,5,55
+grand,Plus proche voisin,56,6,9,V071,My Drarga,30.37733,-9.47342,3,55
+grand,Plus proche voisin,56,6,10,V019,Ait Melloul,30.34164,-9.50356,6,55
+grand,Plus proche voisin,56,6,11,V027,Inezgane,30.35535,-9.53639,5,55
+grand,Plus proche voisin,56,6,12,V036,Dchira El Jihadia,30.37345,-9.54761,5,55
+grand,Plus proche voisin,56,6,13,V072,Dakhla,30.41145,-9.55344,3,55
+grand,Plus proche voisin,56,6,14,DEP,Casablanca (dépôt),33.58831,-7.61138,0,55
+grand,Plus proche voisin,56,7,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,56
+grand,Plus proche voisin,56,7,1,V002,Fes,34.03313,-5.00028,9,56
+grand,Plus proche voisin,56,7,2,V023,Fès al Bali,34.0701,-4.95473,5,56
+grand,Plus proche voisin,56,7,3,V048,Sefrou,33.83186,-4.828,4,56
+grand,Plus proche voisin,56,7,4,V022,Taza,34.21,-4.01,6,56
+grand,Plus proche voisin,56,7,5,V041,Guercif,34.22568,-3.35361,5,56
+grand,Plus proche voisin,56,7,6,V033,Taourirt,34.40731,-2.89732,5,56
+grand,Plus proche voisin,56,7,7,V084,El Aïoun,34.58319,-2.50612,3,56
+grand,Plus proche voisin,56,7,8,V080,Jerada,34.31,-2.16,3,56
+grand,Plus proche voisin,56,7,9,V008,Oujda,34.68139,-1.90858,8,56
+grand,Plus proche voisin,56,7,10,V032,Berkane,34.92,-2.32,5,56
+grand,Plus proche voisin,56,7,11,V097,Zaïo,34.94282,-2.7329,3,56
+grand,Plus proche voisin,56,7,12,DEP,Casablanca (dépôt),33.58831,-7.61138,0,56
+grand,Plus proche voisin,56,8,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,54
+grand,Plus proche voisin,56,8,1,V003,Tangier,35.76727,-5.79975,9,54
+grand,Plus proche voisin,56,8,2,V070,Tirhanimîne,35.23619,-3.95453,3,54
+grand,Plus proche voisin,56,8,3,V011,Al Hoceïma,35.25165,-3.93723,7,54
+grand,Plus proche voisin,56,8,4,V096,Imzouren,35.14637,-3.85063,3,54
+grand,Plus proche voisin,56,8,5,V020,Nador,35.16813,-2.93352,6,54
+grand,Plus proche voisin,56,8,6,V065,Beni Enzar,35.26,-2.93,4,54
+grand,Plus proche voisin,56,8,7,V076,Al Aaroui,35.0109,-3.00938,3,54
+grand,Plus proche voisin,56,8,8,V049,Essaouira,31.5125,-9.77,4,54
+grand,Plus proche voisin,56,8,9,V098,Aourir,30.49238,-9.6355,3,54
+grand,Plus proche voisin,56,8,10,V006,Agadir,30.42018,-9.59815,8,54
+grand,Plus proche voisin,56,8,11,V046,Lqoliaa,30.29759,-9.46597,4,54
+grand,Plus proche voisin,56,8,12,DEP,Casablanca (dépôt),33.58831,-7.61138,0,54
+grand,Plus proche voisin,56,9,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,22
+grand,Plus proche voisin,56,9,1,V074,Ben Jerrar,30.26224,-9.50377,3,22
+grand,Plus proche voisin,56,9,2,V092,Tine Biougra,30.20942,-9.37922,3,22
+grand,Plus proche voisin,56,9,3,V052,Tiznit,29.69742,-9.73162,4,22
+grand,Plus proche voisin,56,9,4,V030,Guelmim,28.98696,-10.05738,5,22
+grand,Plus proche voisin,56,9,5,V053,Tan-Tan,28.43799,-11.10321,4,22
+grand,Plus proche voisin,56,9,6,V090,Smara,26.73841,-11.67194,3,22
+grand,Plus proche voisin,56,9,7,DEP,Casablanca (dépôt),33.58831,-7.61138,0,22
+grand,PPV + 2-opt,56,1,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,56
+grand,PPV + 2-opt,56,1,1,V058,Lahraouyine,33.54138,-7.52848,4,56
+grand,PPV + 2-opt,56,1,2,V060,Aïn Harrouda,33.63737,-7.44971,4,56
+grand,PPV + 2-opt,56,1,3,V014,Mohammedia,33.68607,-7.38298,6,56
+grand,PPV + 2-opt,56,1,4,V012,Temara,33.92866,-6.90656,7,56
+grand,PPV + 2-opt,56,1,5,V001,Rabat,34.01325,-6.83255,10,56
+grand,PPV + 2-opt,56,1,6,V005,Salé,34.0531,-6.79846,9,56
+grand,PPV + 2-opt,56,1,7,V018,Salé Al Jadida,33.99722,-6.74047,6,56
+grand,PPV + 2-opt,56,1,8,V073,Ain El Aouda,33.80333,-6.79461,3,56
+grand,PPV + 2-opt,56,1,9,V062,Skhirate,33.8527,-7.03171,4,56
+grand,PPV + 2-opt,56,1,10,V094,Bouznika,33.78942,-7.15968,3,56
+grand,PPV + 2-opt,56,1,11,DEP,Casablanca (dépôt),33.58831,-7.61138,0,56
+grand,PPV + 2-opt,56,2,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,54
+grand,PPV + 2-opt,56,2,1,V034,Bouskoura,33.44976,-7.65239,5,54
+grand,PPV + 2-opt,56,2,2,V075,Ad Darwa,33.37487,-7.5356,3,54
+grand,PPV + 2-opt,56,2,3,V025,Berrechid,33.26553,-7.58754,5,54
+grand,PPV + 2-opt,56,2,4,V024,Settat,33.00103,-7.61662,5,54
+grand,PPV + 2-opt,56,2,5,V043,Ben Guerir,32.24088,-7.95397,5,54
+grand,PPV + 2-opt,56,2,6,V038,El Kelaa des Srarhna,32.05121,-7.41079,5,54
+grand,PPV + 2-opt,56,2,7,V056,Youssoufia,32.24634,-8.52941,4,54
+grand,PPV + 2-opt,56,2,8,V067,Sidi Bennour,32.65236,-8.42769,4,54
+grand,PPV + 2-opt,56,2,9,V016,El Jadida,33.25682,-8.50882,6,54
+grand,PPV + 2-opt,56,2,10,V085,Azemmour,33.28952,-8.3425,3,54
+grand,PPV + 2-opt,56,2,11,V095,Had Soualem,33.41972,-7.85237,3,54
+grand,PPV + 2-opt,56,2,12,V021,Dar Bouazza,33.51535,-7.81677,6,54
+grand,PPV + 2-opt,56,2,13,DEP,Casablanca (dépôt),33.58831,-7.61138,0,54
+grand,PPV + 2-opt,56,3,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,54
+grand,PPV + 2-opt,56,3,1,V064,Benslimane,33.61601,-7.12153,4,54
+grand,PPV + 2-opt,56,3,2,V082,Mrirt,33.16427,-5.56722,3,54
+grand,PPV + 2-opt,56,3,3,V069,Azrou,33.43443,-5.22126,4,54
+grand,PPV + 2-opt,56,3,4,V057,Ifrane,33.52666,-5.11019,4,54
+grand,PPV + 2-opt,56,3,5,V099,El Hajeb,33.68786,-5.371,3,54
+grand,PPV + 2-opt,56,3,6,V044,Ouislane,33.91406,-5.48969,5,54
+grand,PPV + 2-opt,56,3,7,V007,Meknes,33.89352,-5.54727,8,54
+grand,PPV + 2-opt,56,3,8,V051,Sidi Kacem,34.22149,-5.70775,4,54
+grand,PPV + 2-opt,56,3,9,V039,Sidi Slimane,34.26479,-5.92598,5,54
+grand,PPV + 2-opt,56,3,10,V091,Sidi Yahia El Gharb,34.30494,-6.30404,3,54
+grand,PPV + 2-opt,56,3,11,V009,Kenitra,34.26101,-6.5802,8,54
+grand,PPV + 2-opt,56,3,12,V079,Sidi Taibi,34.18698,-6.68176,3,54
+grand,PPV + 2-opt,56,3,13,DEP,Casablanca (dépôt),33.58831,-7.61138,0,54
+grand,PPV + 2-opt,56,4,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,54
+grand,PPV + 2-opt,56,4,1,V015,Khouribga,32.88108,-6.9063,6,54
+grand,PPV + 2-opt,56,4,2,V037,Oued Zem,32.8627,-6.57359,5,54
+grand,PPV + 2-opt,56,4,3,V078,Bejaâd,32.77133,-6.39231,3,54
+grand,PPV + 2-opt,56,4,4,V077,Kasba Tadla,32.5977,-6.26844,3,54
+grand,PPV + 2-opt,56,4,5,V035,Al Fqih Ben Çalah,32.50213,-6.68771,5,54
+grand,PPV + 2-opt,56,4,6,V061,Souq Sebt Oulad Nemma,32.2973,-6.70301,4,54
+grand,PPV + 2-opt,56,4,7,V017,Beni Mellal,32.33725,-6.34983,6,54
+grand,PPV + 2-opt,56,4,8,V089,Azilal,31.96156,-6.57109,3,54
+grand,PPV + 2-opt,56,4,9,V088,Ait Ourir,31.56517,-7.66163,3,54
+grand,PPV + 2-opt,56,4,10,V004,Marrakesh,31.63416,-7.99994,9,54
+grand,PPV + 2-opt,56,4,11,V013,Safi,32.29939,-9.23718,7,54
+grand,PPV + 2-opt,56,4,12,DEP,Casablanca (dépôt),33.58831,-7.61138,0,54
+grand,PPV + 2-opt,56,5,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,55
+grand,PPV + 2-opt,56,5,1,V045,Tiflet,33.89469,-6.30649,4,55
+grand,PPV + 2-opt,56,5,2,V026,Khemisset,33.82404,-6.06627,5,55
+grand,PPV + 2-opt,56,5,3,V093,Taounate,34.53661,-4.64009,3,55
+grand,PPV + 2-opt,56,5,4,V063,Ouezzane,34.79584,-5.57849,4,55
+grand,PPV + 2-opt,56,5,5,V081,Chefchaouen,35.16878,-5.2636,3,55
+grand,PPV + 2-opt,56,5,6,V010,Tétouan,35.57845,-5.36837,7,55
+grand,PPV + 2-opt,56,5,7,V059,Martil,35.61662,-5.27522,4,55
+grand,PPV + 2-opt,56,5,8,V066,Mdiq,35.68313,-5.32871,4,55
+grand,PPV + 2-opt,56,5,9,V050,Fnidek,35.84906,-5.35747,4,55
+grand,PPV + 2-opt,56,5,10,V029,Larache,35.19321,-6.15572,5,55
+grand,PPV + 2-opt,56,5,11,V028,Ksar El Kebir,35.00044,-5.90378,5,55
+grand,PPV + 2-opt,56,5,12,V086,Souq Larb’a al Gharb,34.68664,-6.00272,3,55
+grand,PPV + 2-opt,56,5,13,V055,Souk El Arbaa,34.68473,-6.00344,4,55
+grand,PPV + 2-opt,56,5,14,DEP,Casablanca (dépôt),33.58831,-7.61138,0,55
+grand,PPV + 2-opt,56,6,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,55
+grand,PPV + 2-opt,56,6,1,V031,Khenifra,32.93492,-5.66167,5,55
+grand,PPV + 2-opt,56,6,2,V068,Midelt,32.6852,-4.74512,4,55
+grand,PPV + 2-opt,56,6,3,V040,Errachidia,31.9314,-4.42663,5,55
+grand,PPV + 2-opt,56,6,4,V083,Tinghir,31.51472,-5.53278,3,55
+grand,PPV + 2-opt,56,6,5,V087,Zagora,30.33241,-5.8384,3,55
+grand,PPV + 2-opt,56,6,6,V054,Ouarzazate,30.91894,-6.89341,4,55
+grand,PPV + 2-opt,56,6,7,V047,Taroudant,30.47028,-8.87695,4,55
+grand,PPV + 2-opt,56,6,8,V042,Oulad Teïma,30.39467,-9.20897,5,55
+grand,PPV + 2-opt,56,6,9,V071,My Drarga,30.37733,-9.47342,3,55
+grand,PPV + 2-opt,56,6,10,V019,Ait Melloul,30.34164,-9.50356,6,55
+grand,PPV + 2-opt,56,6,11,V027,Inezgane,30.35535,-9.53639,5,55
+grand,PPV + 2-opt,56,6,12,V036,Dchira El Jihadia,30.37345,-9.54761,5,55
+grand,PPV + 2-opt,56,6,13,V072,Dakhla,30.41145,-9.55344,3,55
+grand,PPV + 2-opt,56,6,14,DEP,Casablanca (dépôt),33.58831,-7.61138,0,55
+grand,PPV + 2-opt,56,7,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,56
+grand,PPV + 2-opt,56,7,1,V002,Fes,34.03313,-5.00028,9,56
+grand,PPV + 2-opt,56,7,2,V023,Fès al Bali,34.0701,-4.95473,5,56
+grand,PPV + 2-opt,56,7,3,V097,Zaïo,34.94282,-2.7329,3,56
+grand,PPV + 2-opt,56,7,4,V032,Berkane,34.92,-2.32,5,56
+grand,PPV + 2-opt,56,7,5,V008,Oujda,34.68139,-1.90858,8,56
+grand,PPV + 2-opt,56,7,6,V080,Jerada,34.31,-2.16,3,56
+grand,PPV + 2-opt,56,7,7,V084,El Aïoun,34.58319,-2.50612,3,56
+grand,PPV + 2-opt,56,7,8,V033,Taourirt,34.40731,-2.89732,5,56
+grand,PPV + 2-opt,56,7,9,V041,Guercif,34.22568,-3.35361,5,56
+grand,PPV + 2-opt,56,7,10,V022,Taza,34.21,-4.01,6,56
+grand,PPV + 2-opt,56,7,11,V048,Sefrou,33.83186,-4.828,4,56
+grand,PPV + 2-opt,56,7,12,DEP,Casablanca (dépôt),33.58831,-7.61138,0,56
+grand,PPV + 2-opt,56,8,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,54
+grand,PPV + 2-opt,56,8,1,V003,Tangier,35.76727,-5.79975,9,54
+grand,PPV + 2-opt,56,8,2,V070,Tirhanimîne,35.23619,-3.95453,3,54
+grand,PPV + 2-opt,56,8,3,V011,Al Hoceïma,35.25165,-3.93723,7,54
+grand,PPV + 2-opt,56,8,4,V096,Imzouren,35.14637,-3.85063,3,54
+grand,PPV + 2-opt,56,8,5,V065,Beni Enzar,35.26,-2.93,4,54
+grand,PPV + 2-opt,56,8,6,V020,Nador,35.16813,-2.93352,6,54
+grand,PPV + 2-opt,56,8,7,V076,Al Aaroui,35.0109,-3.00938,3,54
+grand,PPV + 2-opt,56,8,8,V046,Lqoliaa,30.29759,-9.46597,4,54
+grand,PPV + 2-opt,56,8,9,V006,Agadir,30.42018,-9.59815,8,54
+grand,PPV + 2-opt,56,8,10,V098,Aourir,30.49238,-9.6355,3,54
+grand,PPV + 2-opt,56,8,11,V049,Essaouira,31.5125,-9.77,4,54
+grand,PPV + 2-opt,56,8,12,DEP,Casablanca (dépôt),33.58831,-7.61138,0,54
+grand,PPV + 2-opt,56,9,0,DEP,Casablanca (dépôt),33.58831,-7.61138,0,22
+grand,PPV + 2-opt,56,9,1,V074,Ben Jerrar,30.26224,-9.50377,3,22
+grand,PPV + 2-opt,56,9,2,V090,Smara,26.73841,-11.67194,3,22
+grand,PPV + 2-opt,56,9,3,V053,Tan-Tan,28.43799,-11.10321,4,22
+grand,PPV + 2-opt,56,9,4,V030,Guelmim,28.98696,-10.05738,5,22
+grand,PPV + 2-opt,56,9,5,V052,Tiznit,29.69742,-9.73162,4,22
+grand,PPV + 2-opt,56,9,6,V092,Tine Biougra,30.20942,-9.37922,3,22
+grand,PPV + 2-opt,56,9,7,DEP,Casablanca (dépôt),33.58831,-7.61138,0,22
