@@ -49,5 +49,5 @@ Puis lancer l'application comme ci-dessus.
 
 ## Auteurs
 
-Hassane Boufassi, Mohamed El Fahfouhi, Mohamed Boutajine, Youunes Houussa.
+Hassane Boufassi, Mohamed El Fahfouhi, Mohamed Boutajine.
 Encadrante : Mme Asmae Yassine.
