@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tournées de livraison (CVRP) au Maroc — ESTD Dakhla</title>
+<style>
+  :root {
+    --bleu: #2F5597;
+    --bleu-clair: #EEF2F8;
+    --noir: #1A1A2E;
+    --gris: #5A6472;
+    --bord: #DDE3EC;
+    --vert: #059669;
+    --orange: #D97706;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background: #E9EDF3;
+    color: var(--noir);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 12px 60px;
+  }
+  .slide {
+    width: 1120px;
+    max-width: 96vw;
+    min-height: 630px;
+    background: #FFFFFF;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(26, 26, 46, 0.12);
+    padding: 44px 56px 40px;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    border-top: 6px solid var(--bleu);
+  }
+  .slide.active { display: flex; }
+  .slide-num { position: absolute; bottom: 18px; right: 28px; font-size: 13px; color: var(--gris); font-weight: 600; }
+  .slide-foot { font-size: 12px; color: var(--gris); border-top: 1px solid var(--bord); padding-top: 10px; margin-top: 18px; display: flex; justify-content: space-between; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: var(--noir); }
+  .kicker { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--bleu); margin-bottom: 10px; }
+  h2.title { font-size: 31px; line-height: 1.2; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid var(--bleu-clair); }
+  .cover { justify-content: center; text-align: left; background: linear-gradient(135deg, #FFFFFF 68%, #EEF2F8 100%); }
+  .cover h1 { font-size: 46px; line-height: 1.15; margin-bottom: 16px; }
+  .cover .sub { font-size: 20px; color: var(--gris); max-width: 780px; margin-bottom: 34px; line-height: 1.45; }
+  .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 820px; }
+  .meta-card { background: #FFFFFF; border: 1px solid var(--bord); border-left: 4px solid var(--bleu); border-radius: 7px; padding: 12px 16px; font-size: 14px; line-height: 1.5; }
+  .meta-card strong { color: var(--bleu); display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; flex: 1; align-items: start; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: #FAFBFE; border: 1px solid var(--bord); border-radius: 8px; padding: 18px 20px; }
+  .card h3 { font-size: 18px; margin-bottom: 10px; color: var(--bleu); }
+  .card p, .card li { font-size: 14.5px; line-height: 1.55; color: #2B3440; }
+  .card ul { padding-left: 18px; }
+  .card li { margin-bottom: 6px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+  .kpi { background: var(--bleu-clair); border-radius: 8px; padding: 14px 16px; border-left: 4px solid var(--bleu); }
+  .kpi.green { background: #ECFDF5; border-left-color: var(--vert); }
+  .kpi.orange { background: #FFFBEB; border-left-color: var(--orange); }
+  .kpi .val { font-size: 26px; font-weight: 800; color: var(--noir); line-height: 1.15; }
+  .kpi .lbl { font-size: 12px; color: var(--gris); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 3px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 6px; }
+  th, td { padding: 9px 11px; border-bottom: 1px solid var(--bord); text-align: left; }
+  th { background: var(--bleu); color: #FFFFFF; font-weight: 600; font-size: 13px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.best td { background: #ECFDF5; font-weight: 700; color: #065F46; }
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 12px; font-weight: 700; background: var(--bleu-clair); color: var(--bleu); }
+  .pill.green { background: #D1FAE5; color: #065F46; }
+  .pill.orange { background: #FEF3C7; color: #92400E; }
+  .flow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 22px 0; }
+  .flow-box { flex: 1; background: #FFFFFF; border: 2px solid var(--bleu); border-radius: 9px; padding: 16px 12px; text-align: center; }
+  .flow-box .step { font-size: 11px; font-weight: 800; color: var(--bleu); text-transform: uppercase; letter-spacing: 0.07em; }
+  .flow-box .name { font-family: Consolas, monospace; font-size: 13px; font-weight: 700; margin: 6px 0 4px; }
+  .flow-box .desc { font-size: 12.5px; color: var(--gris); line-height: 1.4; }
+  .flow-box.shiny { background: var(--bleu); color: #FFFFFF; }
+  .flow-box.shiny .step, .flow-box.shiny .name, .flow-box.shiny .desc { color: #FFFFFF; }
+  .arrow { font-size: 22px; color: var(--bleu); font-weight: 900; }
+  .callout { background: #FFFBEB; border: 1px solid #FDE68A; border-left: 5px solid var(--orange); border-radius: 7px; padding: 11px 15px; font-size: 13.5px; color: #78350F; margin-top: 12px; line-height: 1.45; }
+  .callout.info { background: var(--bleu-clair); border-color: #CBD5E1; border-left-color: var(--bleu); color: #1E3A8A; }
+  .bar-chart { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+  .bar-row { display: grid; grid-template-columns: 165px 1fr 90px; align-items: center; gap: 10px; font-size: 14px; }
+  .bar-track { background: #E9EEF5; border-radius: 6px; height: 26px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 6px; background: var(--bleu); }
+  .bar-fill.muted { background: #94A3B8; }
+  .bar-fill.best { background: var(--vert); }
+  .bar-val { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .controls { margin-top: 16px; display: flex; gap: 12px; align-items: center; background: #FFFFFF; padding: 10px 18px; border-radius: 99px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); }
+  .controls button { background: var(--bleu); color: #FFFFFF; border: none; border-radius: 99px; padding: 8px 18px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+  .controls button.sec { background: #E2E8F0; color: var(--noir); }
+  .controls button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .controls span { font-size: 13.5px; color: var(--gris); font-weight: 600; min-width: 72px; text-align: center; }
+  svg.chart { width: 100%; height: auto; display: block; }
+  @media print {
+    body { background: #FFFFFF; padding: 0; }
+    .controls { display: none; }
+    .slide { display: flex !important; box-shadow: none; border-radius: 0; page-break-after: always; width: 100%; min-height: 190mm; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Slide 1 : Titre -->
+<section class="slide cover active">
+  <div>
+    <div class="kicker">ESTD Dakhla · Projet de fin de module · 2026 / 2027</div>
+    <h1>Tournées de livraison (CVRP)<br>à l'échelle du Maroc</h1>
+    <p class="sub">Comparaison entre programmation dynamique exacte, plus proche voisin et amélioration 2-opt sur <strong>392 villes réelles</strong> et des <strong>distances routières OSRM</strong>, visualisée dans un tableau de bord interactif R Shiny.</p>
+    <div class="meta-grid">
+      <div class="meta-card"><strong>Module &amp; Filière</strong>Méthodes de Résolution des Systèmes Complexes<br>Science des Données et Systèmes Intelligents</div>
+      <div class="meta-card"><strong>Encadrement</strong>Mme Asmae Yassine<br>Couplage Python (calcul) + Langage R (Shiny)</div>
+      <div class="meta-card" style="grid-column: span 2;"><strong>Équipe projet</strong>Hassane Boufassi · Mohamed El Fahfouhi · Mohamed Boutajine · Youunes Houussa</div>
+    </div>
+  </div>
+  <div class="slide-num">1 / 8</div>
+</section>
+
+<!-- Slide 2 : Contexte & Données -->
+<section class="slide">
+  <div>
+    <div class="kicker">01 · Contexte et données</div>
+    <h2 class="title">Problème CVRP et jeux de données réelles</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Formulation du problème</h3>
+        <ul>
+          <li><strong>Dépôt unique :</strong> Casablanca (point de départ et de retour).</li>
+          <li><strong>Flotte homogène :</strong> camions identiques de capacité <strong>Q</strong> tonnes.</li>
+          <li><strong>Contraintes :</strong> chaque ville est livrée exactement une fois, sans dépasser Q par camion.</li>
+          <li><strong>Objectif :</strong> minimiser la <strong>distance routière totale</strong> parcourue (en km).</li>
+          <li><strong>Difficulté :</strong> problème NP-difficile — l'espace de recherche explose en 2<sup>n</sup>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Deux échelles testées (GeoNames + OSRM)</h3>
+        <table>
+          <thead><tr><th>Caractéristique</th><th class="num">Petit jeu</th><th class="num">Grand jeu</th></tr></thead>
+          <tbody>
+            <tr><td>Villes clientes</td><td class="num"><strong>11</strong></td><td class="num"><strong>392</strong></td></tr>
+            <tr><td>Demande totale</td><td class="num">104 t</td><td class="num">2 312 t</td></tr>
+            <tr><td>Capacité défaut (Q)</td><td class="num">42 t</td><td class="num">130 t</td></tr>
+            <tr><td>Scénarios Q testés</td><td class="num">30 à 65 t</td><td class="num">80 à 200 t</td></tr>
+            <tr><td>Matrice routière</td><td class="num">12 × 12</td><td class="num">393 × 393</td></tr>
+            <tr><td>Distance max</td><td class="num">1 065 km</td><td class="num">2 582 km</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>Transparence sur les hypothèses :</strong> les coordonnées, populations et distances routières (OSRM / OpenStreetMap) sont 100 % réelles. La demande de chaque ville (1 à 10 t) est synthétique : elle croît avec le logarithme de la population.
+    </div>
+  </div>
+  <div class="slide-foot"><span>Tournées de livraison (CVRP) au Maroc</span><span>ESTD Dakhla · 2026/2027</span></div>
+  <div class="slide-num">2 / 8</div>
+</section>
+
+<!-- Slide 3 : Architecture -->
+<section class="slide">
+  <div>
+    <div class="kicker">02 · Architecture technique</div>
+    <h2 class="title">Un pipeline hybride Python → R Shiny</h2>
+    <p style="font-size:15.5px; color:var(--gris); margin-bottom:6px;">Les calculs d'optimisation et les requêtes OSRM sont exécutés en <strong>Python</strong> ; l'application <strong>R Shiny</strong> se concentre uniquement sur la visualisation interactive et l'analyse.</p>
+    <div class="flow">
+      <div class="flow-box"><div class="step">Étape 1</div><div class="name">generate_data.py</div><div class="desc">Télécharge GeoNames <code>MA.zip</code>, nettoie les doublons, génère les demandes et <code>params.json</code>.</div></div>
+      <div class="arrow">→</div>
+      <div class="flow-box"><div class="step">Étape 2</div><div class="name">fetch_road_distances.py</div><div class="desc">Interroge OSRM par blocs (45 villes) pour contourner la limite de 100 points.</div></div>
+      <div class="arrow">→</div>
+      <div class="flow-box"><div class="step">Étape 3</div><div class="name">solve.py</div><div class="desc">Résout 25 configurations (3 méthodes × 5 capacités) avec vérification automatique.</div></div>
+      <div class="arrow">→</div>
+      <div class="flow-box"><div class="step">Étape 4</div><div class="name">fetch_road_geometry.py</div><div class="desc">Récupère les tracés routiers réels (GeoJSON) de toutes les tournées.</div></div>
+      <div class="arrow">→</div>
+      <div class="flow-box shiny"><div class="step">Visualisation</div><div class="name">app.R (Shiny)</div><div class="desc">7 onglets : Leaflet, Plotly, DT, comparaison, scénarios Q et mode sombre.</div></div>
+    </div>
+    <div class="grid-3">
+      <div class="card"><h3>Fiabilité vérifiée</h3><p>Chaque solution est contrôlée automatiquement : départ/retour à Casablanca, chaque ville servie 1 seule fois, charge ≤ Q.</p></div>
+      <div class="card"><h3>Tracés routiers réels</h3><p>Toutes les tournées suivent le vrai réseau routier marocain (OpenStreetMap / OSRM), sans traverser la mer.</p></div>
+      <div class="card"><h3>Passage à l'échelle</h3><p><strong>0 localité déconnectée</strong> sur les 393 villes marocaines (de Tanger jusqu'à Dakhla).</p></div>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Tournées de livraison (CVRP) au Maroc</span><span>ESTD Dakhla · 2026/2027</span></div>
+  <div class="slide-num">3 / 8</div>
+</section>
+
+<!-- Slide 4 : Méthodes -->
+<section class="slide">
+  <div>
+    <div class="kicker">03 · Algorithmes</div>
+    <h2 class="title">Trois méthodes de résolution comparées</h2>
+    <div class="grid-3">
+      <div class="card" style="border-top: 4px solid var(--vert);">
+        <span class="pill green">Exacte (petit jeu)</span>
+        <h3 style="margin-top:10px;">Programmation dynamique (DP)</h3>
+        <ul>
+          <li><strong>Held-Karp :</strong> trouve le plus court cycle TSP pour chaque sous-ensemble faisable (charge ≤ Q).</li>
+          <li><strong>Partition optimale :</strong> répartit les 11 villes en au plus <em>K + 1</em> camions pour garantir le minimum global.</li>
+          <li><strong>Limite :</strong> explosion en 2<sup>n</sup> — impossible sur 392 villes.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top: 4px solid #64748B;">
+        <span class="pill">Heuristique gloutonne</span>
+        <h3 style="margin-top:10px;">Plus proche voisin (PPV)</h3>
+        <ul>
+          <li>Part du dépôt et choisit à chaque étape la ville non visitée <strong>la plus proche</strong> qui respecte la capacité restante.</li>
+          <li>Retourne au dépôt lorsqu'aucune autre ville ne rentre dans le camion.</li>
+          <li><strong>Atout :</strong> ultra-rapide (&lt; 0,08 s sur 392 villes).</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top: 4px solid var(--bleu);">
+        <span class="pill orange">Amélioration locale</span>
+        <h3 style="margin-top:10px;">PPV + 2-opt</h3>
+        <ul>
+          <li>Reprend les tournées construites par PPV.</li>
+          <li>Inverse des sous-segments à l'intérieur de chaque tournée tant que la distance totale diminue (décroise les trajets).</li>
+          <li><strong>Atout :</strong> améliore systématiquement PPV à coût quasi nul.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout info">
+      <strong>Enseignement clé :</strong> minimiser le nombre de camions ne minimise pas toujours la distance totale. À <strong>Q = 55 t</strong> sur le petit jeu, l'optimum exact utilise <strong>3 camions (2 990,9 km)</strong> contre <strong>3 052,1 km</strong> si on force 2 camions — soit <strong>61,2 km économisés</strong>.
+    </div>
+  </div>
+  <div class="slide-foot"><span>Tournées de livraison (CVRP) au Maroc</span><span>ESTD Dakhla · 2026/2027</span></div>
+  <div class="slide-num">4 / 8</div>
+</section>
+
+<!-- Slide 5 : Résultats Petit Jeu -->
+<section class="slide">
+  <div>
+    <div class="kicker">04 · Résultats — Petit jeu (11 villes)</div>
+    <h2 class="title">Écart de l'heuristique face à l'optimum exact (Q = 42 t)</h2>
+    <div class="kpi-row">
+      <div class="kpi green"><div class="val">3 279,6 km</div><div class="lbl">Optimum exact (DP)</div></div>
+      <div class="kpi"><div class="val">3 camions</div><div class="lbl">Remplissage 82,5 %</div></div>
+      <div class="kpi orange"><div class="val">+19,3 %</div><div class="lbl">Écart du PPV</div></div>
+      <div class="kpi"><div class="val">0,181 s</div><div class="lbl">Temps DP (11 villes)</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Comparatif (Q = 42 t)</h3>
+        <table>
+          <thead><tr><th>Méthode</th><th class="num">Distance</th><th class="num">Écart</th><th class="num">Temps</th></tr></thead>
+          <tbody>
+            <tr class="best"><td>Exacte (DP)</td><td class="num">3 279,6 km</td><td class="num">0,0 %</td><td class="num">0,1813 s</td></tr>
+            <tr><td>Plus proche voisin</td><td class="num">3 911,4 km</td><td class="num">+19,3 %</td><td class="num">0,0001 s</td></tr>
+            <tr><td>PPV + 2-opt</td><td class="num">3 906,3 km</td><td class="num">+19,1 %</td><td class="num">0,0001 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Distance totale (km) — Q = 42 t</h3>
+        <div class="bar-chart">
+          <div class="bar-row"><span>Exacte (DP)</span><div class="bar-track"><div class="bar-fill best" style="width:83.8%"></div></div><span class="bar-val">3 279,6</span></div>
+          <div class="bar-row"><span>Plus proche voisin</span><div class="bar-track"><div class="bar-fill muted" style="width:100%"></div></div><span class="bar-val">3 911,4</span></div>
+          <div class="bar-row"><span>PPV + 2-opt</span><div class="bar-track"><div class="bar-fill" style="width:99.9%"></div></div><span class="bar-val">3 906,3</span></div>
+        </div>
+        <div class="callout info" style="margin-top:18px;">
+          Sur les 5 capacités testées (30 à 65 t), l'écart du PPV par rapport à l'optimum exact varie de <strong>+12,8 %</strong> (Q = 30 t) à <strong>+33,9 %</strong> (Q = 55 t).
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Tournées de livraison (CVRP) au Maroc</span><span>ESTD Dakhla · 2026/2027</span></div>
+  <div class="slide-num">5 / 8</div>
+</section>
+
+<!-- Slide 6 : Résultats Grand Jeu -->
+<section class="slide">
+  <div>
+    <div class="kicker">05 · Résultats — Grand jeu (392 villes)</div>
+    <h2 class="title">Passage à l'échelle : gain du 2-opt (Q = 130 t)</h2>
+    <div class="kpi-row">
+      <div class="kpi"><div class="val">35 200,6 km</div><div class="lbl">Plus proche voisin</div></div>
+      <div class="kpi green"><div class="val">33 542,8 km</div><div class="lbl">PPV + 2-opt</div></div>
+      <div class="kpi green"><div class="val">-1 657,8 km</div><div class="lbl">Gain 2-opt (-4,7 %)</div></div>
+      <div class="kpi"><div class="val">18 camions</div><div class="lbl">Remplissage 98,8 %</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Comparatif (392 villes, Q = 130 t)</h3>
+        <table>
+          <thead><tr><th>Méthode</th><th class="num">Distance</th><th class="num">vs PPV</th><th class="num">Temps</th></tr></thead>
+          <tbody>
+            <tr><td>Plus proche voisin</td><td class="num">35 200,6 km</td><td class="num">réf.</td><td class="num">0,0572 s</td></tr>
+            <tr class="best"><td>PPV + 2-opt</td><td class="num">33 542,8 km</td><td class="num">-4,7 %</td><td class="num">0,0691 s</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:14px; font-size:13.5px; color:var(--gris);">
+          La méthode exacte est totalement impraticable sur 392 villes (2<sup>392</sup> sous-ensembles). L'heuristique gloutonne + 2-opt fournit une solution faisable en <strong>moins de 0,07 seconde</strong>.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Distance totale (km) — Q = 130 t</h3>
+        <div class="bar-chart">
+          <div class="bar-row"><span>Plus proche voisin</span><div class="bar-track"><div class="bar-fill muted" style="width:100%"></div></div><span class="bar-val">35 200,6</span></div>
+          <div class="bar-row"><span>PPV + 2-opt</span><div class="bar-track"><div class="bar-fill best" style="width:95.3%"></div></div><span class="bar-val">33 542,8</span></div>
+        </div>
+        <div class="callout info" style="margin-top:18px;">
+          L'amélioration <strong>2-opt</strong> n'ajoute que <strong>12 ms</strong> de calcul tout en supprimant les croisements dans chacune des 18 tournées.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Tournées de livraison (CVRP) au Maroc</span><span>ESTD Dakhla · 2026/2027</span></div>
+  <div class="slide-num">6 / 8</div>
+</section>
+
+<!-- Slide 7 : Sensibilité à Q -->
+<section class="slide">
+  <div>
+    <div class="kicker">06 · Analyse de sensibilité</div>
+    <h2 class="title">Impact de la capacité Q des camions (392 villes)</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Distance totale (km) selon Q</h3>
+        <svg class="chart" viewBox="0 0 460 270" aria-label="Courbes distance selon capacité Q">
+          <line x1="55" y1="25" x2="435" y2="25" stroke="#E2E8F0"/>
+          <line x1="55" y1="77" x2="435" y2="77" stroke="#E2E8F0"/>
+          <line x1="55" y1="130" x2="435" y2="130" stroke="#E2E8F0"/>
+          <line x1="55" y1="182" x2="435" y2="182" stroke="#E2E8F0"/>
+          <line x1="55" y1="230" x2="435" y2="230" stroke="#94A3B8"/>
+          <text x="48" y="29" text-anchor="end" font-size="11" fill="#5A6472">48k</text>
+          <text x="48" y="81" text-anchor="end" font-size="11" fill="#5A6472">42k</text>
+          <text x="48" y="134" text-anchor="end" font-size="11" fill="#5A6472">36k</text>
+          <text x="48" y="186" text-anchor="end" font-size="11" fill="#5A6472">30k</text>
+          <text x="48" y="234" text-anchor="end" font-size="11" fill="#5A6472">24k</text>
+          <text x="70" y="250" text-anchor="middle" font-size="11.5" fill="#1A1A2E">80 t</text>
+          <text x="155" y="250" text-anchor="middle" font-size="11.5" fill="#1A1A2E">100 t</text>
+          <text x="245" y="250" text-anchor="middle" font-size="11.5" fill="#1A1A2E">130 t</text>
+          <text x="335" y="250" text-anchor="middle" font-size="11.5" fill="#1A1A2E">160 t</text>
+          <text x="420" y="250" text-anchor="middle" font-size="11.5" fill="#1A1A2E">200 t</text>
+          <!-- PPV: 45468, 42150, 35201, 32449, 31329 (scale 24k..48k -> y 230..25) -->
+          <polyline fill="none" stroke="#94A3B8" stroke-width="3" points="70,47 155,75 245,134 335,158 420,167"/>
+          <circle cx="70" cy="47" r="4.5" fill="#94A3B8"/><circle cx="155" cy="75" r="4.5" fill="#94A3B8"/><circle cx="245" cy="134" r="4.5" fill="#94A3B8"/><circle cx="335" cy="158" r="4.5" fill="#94A3B8"/><circle cx="420" cy="167" r="4.5" fill="#94A3B8"/>
+          <!-- PPV + 2-opt: 44260, 40701, 33543, 30319, 29459 -->
+          <polyline fill="none" stroke="#2F5597" stroke-width="3.2" points="70,57 155,87 245,149 335,176 420,183"/>
+          <circle cx="70" cy="57" r="5" fill="#2F5597"/><circle cx="155" cy="87" r="5" fill="#2F5597"/><circle cx="245" cy="149" r="5" fill="#2F5597"/><circle cx="335" cy="176" r="5" fill="#2F5597"/><circle cx="420" cy="183" r="5" fill="#2F5597"/>
+          <rect x="260" y="14" width="170" height="44" rx="6" fill="#FFFFFF" stroke="#DDE3EC"/>
+          <line x1="270" y1="29" x2="290" y2="29" stroke="#94A3B8" stroke-width="3"/><text x="296" y="33" font-size="11.5" fill="#1A1A2E">Plus proche voisin</text>
+          <line x1="270" y1="47" x2="290" y2="47" stroke="#2F5597" stroke-width="3.2"/><text x="296" y="51" font-size="11.5" fill="#1A1A2E">PPV + 2-opt</text>
+        </svg>
+      </div>
+      <div class="card">
+        <h3>Synthèse des 5 scénarios (grand jeu)</h3>
+        <table>
+          <thead><tr><th class="num">Q (t)</th><th class="num">Camions</th><th class="num">PPV</th><th class="num">PPV + 2-opt</th><th class="num">Gain</th></tr></thead>
+          <tbody>
+            <tr><td class="num">80</td><td class="num">30</td><td class="num">45 467,7</td><td class="num">44 260,4</td><td class="num">-2,7 %</td></tr>
+            <tr><td class="num">100</td><td class="num">24</td><td class="num">42 150,4</td><td class="num">40 701,3</td><td class="num">-3,4 %</td></tr>
+            <tr class="best"><td class="num">130</td><td class="num">18</td><td class="num">35 200,6</td><td class="num">33 542,8</td><td class="num">-4,7 %</td></tr>
+            <tr><td class="num">160</td><td class="num">15</td><td class="num">32 449,3</td><td class="num">30 319,0</td><td class="num">-6,6 %</td></tr>
+            <tr><td class="num">200</td><td class="num">12</td><td class="num">31 328,6</td><td class="num">29 458,7</td><td class="num">-6,0 %</td></tr>
+          </tbody>
+        </table>
+        <div class="callout info">
+          Passer de <strong>Q = 80 t</strong> (30 camions) à <strong>Q = 200 t</strong> (12 camions) divise la flotte par 2,5 et réduit la distance totale de <strong>33,4 %</strong> (-14 801,7 km avec PPV + 2-opt).
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Tournées de livraison (CVRP) au Maroc</span><span>ESTD Dakhla · 2026/2027</span></div>
+  <div class="slide-num">7 / 8</div>
+</section>
+
+<!-- Slide 8 : Conclusion -->
+<section class="slide">
+  <div>
+    <div class="kicker">07 · Visualisation &amp; Conclusion</div>
+    <h2 class="title">Tableau de bord R Shiny et perspectives</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>7 onglets interactifs (<code>app.R</code>)</h3>
+        <ul>
+          <li><strong>Carte :</strong> tracés routiers réels OSRM, filtrage par camion, mode clair/sombre, KPIs et légende défilante.</li>
+          <li><strong>Tournées :</strong> graphiques charge / distance côte à côte, barres de remplissage compactes et itinéraire détaillé au clic.</li>
+          <li><strong>Comparer :</strong> deux cartes côte à côte avec cadrage synchronisé et tableau d'écarts.</li>
+          <li><strong>Scénarios (Q) :</strong> courbes distance, flotte et remplissage selon la capacité.</li>
+          <li><strong>Résultats :</strong> distances, temps (échelle log) et front de Pareto.</li>
+          <li><strong>Données :</strong> histogramme des demandes, Top 15 villes et table filtrable.</li>
+          <li><strong>À propos :</strong> méthodologie et exports CSV directs.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Bilan, limites et suites possibles</h3>
+        <ul>
+          <li><strong>Bilan :</strong> la programmation dynamique garantit l'optimum sur 11 villes mais devient inapplicable sur 392 villes, où <strong>PPV + 2-opt</strong> reste instantané et améliore systématiquement PPV (-4,7 % à -6,6 %).</li>
+          <li><strong>Limites :</strong> demandes synthétiques, matrice routière statique (sans trafic), un seul dépôt.</li>
+          <li><strong>Perspectives :</strong>
+            <ul>
+              <li>Ajouter des métaheuristiques ou heuristiques d'économies (ex. Clarke-Wright, recuit simulé).</li>
+              <li>Fenêtres de temps (<strong>VRPTW</strong>) et flotte hétérogène.</li>
+              <li>Multi-dépôts régionaux (Casablanca, Tanger, Agadir).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout info" style="text-align:center; font-size:14.5px;">
+      Merci pour votre attention — Place à la démonstration sur <strong>R Shiny</strong> · Code source : <strong>github.com/fahfouhi999-ui/tournees-de-livraison-maroc</strong>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Tournées de livraison (CVRP) au Maroc</span><span>ESTD Dakhla · 2026/2027</span></div>
+  <div class="slide-num">8 / 8</div>
+</section>
+
+<div class="controls">
+  <button id="prev" onclick="move(-1)">← Précédent</button>
+  <span id="counter">1 / 8</span>
+  <button id="next" onclick="move(1)">Suivant →</button>
+  <button class="sec" onclick="window.print()">Imprimer / PDF</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let idx = 0;
+  function show(i) {
+    idx = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => s.classList.toggle('active', k === idx));
+    document.getElementById('counter').textContent = (idx + 1) + ' / ' + slides.length;
+    document.getElementById('prev').disabled = idx === 0;
+    document.getElementById('next').disabled = idx === slides.length - 1;
+  }
+  function move(d) { show(idx + d); }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') move(1);
+    if (e.key === 'ArrowLeft') move(-1);
+  });
+  show(0);
+</script>
+</body>
+</html>

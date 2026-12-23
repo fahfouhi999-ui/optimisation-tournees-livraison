@@ -1,0 +1,48 @@
+name: MLOps Pipeline CVRP
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  solve-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run CVRP solver (versioned data)
+        run: python solve.py
+
+      - name: Validate CVRP constraints
+        run: python tests/test_solution.py
+
+      - name: Upload CSV artefacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cvrp-results
+          path: |
+            results.csv
+            routes.csv
+
+  docker-build:
+    needs: solve-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t cvrp-app .

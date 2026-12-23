@@ -1,1 +1,13 @@
-{"small": {"K": 3, "Q": 37}, "large": {"K": 0, "Q": 56}}
+{
+  "source": "GeoNames MA.zip",
+  "small": {
+    "K": 3,
+    "Q": 42,
+    "scenarios": [30, 35, 42, 55, 65]
+  },
+  "large": {
+    "K": 0,
+    "Q": 130,
+    "scenarios": [80, 100, 130, 160, 200]
+  }
+}
