@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 COPY requirements.txt .
-RUN pip3 install --no-cache-dir --break-system-packages -r requirements.txt
+RUN pip3 install --no-cache-dir -r requirements.txt
 
 RUN R -e "install.packages(c('shiny', 'bslib', 'leaflet', 'dplyr', 'DT', 'plotly', 'htmltools', 'jsonlite'), repos='https://cloud.r-project.org')"
 
