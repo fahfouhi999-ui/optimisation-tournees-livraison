@@ -5,6 +5,7 @@ Projet académique réalisé dans le cadre du module **Méthodes de Résolution 
 - **Encadrante :** Pr. Asmae Yassine
 - **Réalisé par :** Hassane Boufassi, Mohamed El Fahfouhi, Mohamed Boutajine
 - **Dépôt GitHub :** https://github.com/fahfouhi999-ui/optimisation-tournees-livraison
+- **Application en ligne (Cloud shinyapps.io) :** https://optimisation-tournees-livraison.shinyapps.io/cvrp-maroc/
 
 ---
 
